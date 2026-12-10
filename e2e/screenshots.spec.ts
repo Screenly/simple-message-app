@@ -25,7 +25,11 @@ for (const { width, height } of RESOLUTIONS) {
   test(`screenshot ${width}x${height}`, async ({ browser }) => {
     const screenshotsDir = getScreenshotsDir()
 
-    const context = await browser.newContext({ viewport: { width, height } })
+    const context = await browser.newContext({
+      viewport: { width, height },
+      // Capture the settled layout, not a frame of the entrance animation
+      reducedMotion: 'reduce',
+    })
     const page = await context.newPage()
 
     await setupClockMock(page)

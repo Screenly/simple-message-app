@@ -1,7 +1,7 @@
 import { describe, test, expect, beforeEach, afterEach } from 'bun:test'
 import { setupScreenlyMock, resetScreenlyMock } from '@screenly/edge-apps/test'
 
-import init from './app'
+import init, { getHeaderSizeClass } from './app'
 
 const DEFAULT_BODY =
   'A simple message app allows users to display text on a screen, making it a\nbasic tool for digital signage. Users can input and edit both the heading\nand message body directly from the Screenly dashboard.\n'
@@ -66,5 +66,13 @@ describe('Simple Message App', () => {
     expect(document.querySelector('#message-body')?.textContent).toBe(
       DEFAULT_BODY,
     )
+  })
+
+  test('steps the header size down as it gets longer', () => {
+    expect(getHeaderSizeClass('Short')).toBe('')
+    expect(getHeaderSizeClass('A somewhat longer headline here')).toBe(
+      'is-long',
+    )
+    expect(getHeaderSizeClass('x'.repeat(60))).toBe('is-very-long')
   })
 })
