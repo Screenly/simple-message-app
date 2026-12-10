@@ -11,18 +11,25 @@
       reference-width="1920"
       reference-height="1080"
       orientation="auto"
+      padding="0"
     >
-      <div id="app">
-        <app-header show-logo show-time show-date></app-header>
-        <div id="left-content">
-          <span id="announcement-label">Announcement</span>
-          <h1 id="message-header"></h1>
-          <div id="date-badge"></div>
-        </div>
-        <div id="message-body-card">
-          <div id="message-body"></div>
-        </div>
-      </div>
+      <main class="message">
+        <header class="message-top">
+          <img class="message-logo is-hidden" data-logo alt="" />
+          <p class="message-time" data-time></p>
+        </header>
+        <section class="message-content">
+          <div class="message-lead">
+            <p class="message-eyebrow">
+              <span id="announcement-label">Announcement</span>
+              <span class="message-eyebrow-dot" aria-hidden="true">·</span>
+              <span id="date-badge"></span>
+            </p>
+            <h1 id="message-header" class="message-header"></h1>
+          </div>
+          <div id="message-body" class="message-body"></div>
+        </section>
+      </main>
     </auto-scaler>
     <script type="module" src="/src/main.ts"></script>
   </body>
